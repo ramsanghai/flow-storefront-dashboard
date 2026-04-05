@@ -3,11 +3,6 @@ const express = require('express');
 const cors = require('cors');
 const { v4: uuidv4 } = require('uuid');
 const db = require('./db');
-const fs = require('fs');
-const path = require('path');
-
-// Ensure data dir exists
-fs.mkdirSync(path.join(__dirname, '../../data'), { recursive: true });
 
 const app = express();
 const PORT = process.env.PORT || 5001;

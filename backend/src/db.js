@@ -1,8 +1,16 @@
 const Database = require('better-sqlite3');
 const path = require('path');
+const fs = require('fs');
 const { v4: uuidv4 } = require('uuid');
 
-const DB_PATH = path.join(__dirname, '../../data/flow.db');
+const DB_DIR = path.join(__dirname, '../../data');
+const DB_PATH = path.join(DB_DIR, 'flow.db');
+
+// Auto-create data directory if it doesn't exist
+if (!fs.existsSync(DB_DIR)) {
+  fs.mkdirSync(DB_DIR, { recursive: true });
+}
+
 const db = new Database(DB_PATH);
 
 // Enable WAL mode for better concurrent performance
